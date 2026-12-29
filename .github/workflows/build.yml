@@ -16,7 +16,7 @@ jobs:
       - name: Extract project
         run: |
           mkdir -p project
-          unzip -q pvptraining-1.21.11.zip -d project
+          unzip -q ghostmod_source_v5.zip -d project
       - name: Build
         run: |
           wrapper=$(find project -name gradlew -type f | head -n 1)
@@ -30,7 +30,7 @@ jobs:
           ./gradlew build --no-daemon
       - uses: actions/upload-artifact@v4
         with:
-          name: fabric-mod
+          name: ghostmod-jar
           path: |
             project/**/build/libs/*.jar
             !project/**/build/libs/*-sources.jar
